@@ -62,8 +62,9 @@ Go to **Settings > Semantic Memory Settings > Memory Browser** to:
 
 ## Important Notes
 
-- **API Costs** — Each message triggers an embedding API call for recall. Each summarization triggers an AI call. Use a cheap embedding model and summarization model to minimize costs.
-- **Context Length** — Recalled memories are injected into the AI's context. You may want to reduce the assistant's "max context messages" setting to avoid exceeding the context window.
+- **Cache Breaking** — Because recalled memories are dynamically injected into the AI's input context, each message's input differs from the cached version. This means RikkaHub's response caching will not work when semantic memory is enabled for an assistant. You may notice slightly longer response times.
+- **API Costs** — Each user message triggers an embedding API call (for recall). Each summarization triggers an additional AI call. Use a cheap embedding model (e.g., `text-embedding-3-small`) and a cheap summarization model to minimize costs.
+- **Context Window** — Recalled memories are injected into the AI's context prompt. You may want to reduce the assistant's "max context messages" setting to avoid exceeding the context window, since recalled memories take up additional token space.
 - **Independent System** — Semantic memory works independently from RikkaHub's built-in memory. You can disable the built-in memory and still use semantic memory.
 - **Per-Assistant Scope** — Memories are scoped per assistant, not per conversation. All conversations with the same assistant share the same memory space.
 - **Backup** — Use the export feature regularly to backup your memory data.
@@ -84,7 +85,7 @@ cd rikkahub-semantic-memory
 
 ## Credits
 
-Based on [RikkaHub](https://github.com/rikkahub/rikkahub) by the rikkahub team.
+Based on [RikkaHub](https://github.com/rikkahub/rikkahub) and its author.
 
 ## License
 
