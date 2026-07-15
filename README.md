@@ -1,92 +1,92 @@
 <div align="center">
   <img src="docs/icon.png" alt="App Icon" width="100" />
-  <h1>RikkaHub - Semantic Memory Edition</h1>
+  <h1>RikkaHub - 语义记忆版</h1>
 
-A Fork of [RikkaHub](https://github.com/rikkahub/rikkahub) with Semantic Memory System
+基于 [RikkaHub](https://github.com/rikkahub/rikkahub) 二次开发，新增语义记忆系统
 
 </div>
 
-## Overview
+## 项目简介
 
-This is a modified version of [RikkaHub](https://github.com/rikkahub/rikkahub), an Android LLM chat client. This fork adds a **Semantic Memory System** that enables long-term memory across conversations using vector embeddings and AI-driven summarization.
+本项目是 [RikkaHub](https://github.com/rikkahub/rikkahub)（Android LLM 聊天客户端）的二改版本，新增了**语义记忆系统**，通过向量嵌入和 AI 驱动的总结实现跨对话的长期记忆。
 
-## What's New
+## 新增功能
 
-### Semantic Memory System
+### 语义记忆系统
 
-A complete memory management system that works **independently** from RikkaHub's built-in memory feature:
+一套完整的记忆管理系统，**独立于** RikkaHub 自带的记忆功能运行：
 
-- **Vector Embedding Recall** — Uses embedding models to find semantically relevant memories, not just keyword matching
-- **AI-Driven Summarization** — Automatically extracts memories from conversations using a configurable AI model
-- **Memory Importance Levels** — Each memory has a star rating (2-5) plus a "core memory" flag for defining moments
-- **Per-Assistant Memory** — Each AI assistant has its own memory space; multiple chat windows with the same assistant share memories
-- **Memory Browser** — View, edit, add, and delete individual memories through a dedicated UI
-- **Auto Summarize** — Automatically triggers summarization at configurable intervals (every N user messages)
-- **Manual Summarize** — Manually trigger summarization with customizable message count
-- **Customizable Prompt** — Edit the AI summarization prompt; reset to default anytime
-- **Summarize Status Indicator** — Shows idle / running / success / failed in settings
-- **Auto Eviction** — When memory count exceeds the limit, low-importance memories are flagged for user confirmation before deletion
-- **Data Export/Import** — Export and import memory data as compressed files
-- **Old Memory Migration** — Migrate existing RikkaHub memories to the new semantic memory system
-- **One-Click Recall Test** — Test the recall functionality with a debug panel
+- **向量嵌入召回** — 使用嵌入模型进行语义相似度匹配，而非关键词匹配
+- **AI 驱动总结** — 使用可配置的 AI 模型从对话中自动提取记忆
+- **记忆重要性等级** — 每条记忆有 2-5 星评分，以及"核心记忆"标记
+- **按助手隔离** — 每个 AI 助手有独立的记忆空间，同一助手的多个对话窗口共享记忆
+- **记忆浏览器** — 专门的 UI 界面，可查看、编辑、新增、删除单条记忆
+- **自动总结** — 每隔 N 条用户消息自动触发总结（间隔可配置）
+- **手动总结** — 手动触发总结，可自定义总结的消息数量
+- **自定义提示词** — 可编辑 AI 总结用的提示词，支持恢复默认
+- **总结状态指示** — 设置页显示空闲 / 运行中 / 成功 / 失败
+- **自动清理** — 记忆数量超过上限时，低重要性记忆会被标记，经用户确认后删除
+- **数据导出/导入** — 支持以压缩文件格式导出和导入记忆数据
+- **旧记忆迁移** — 将 RikkaHub 已有的记忆迁移到新的语义记忆系统
+- **一键召回测试** — 调试面板，可测试召回功能是否正常
 
-## Usage Guide
+## 使用指南
 
-### 1. Configure Embedding API
+### 1. 配置向量嵌入 API
 
-Go to **Settings > Semantic Memory Settings** and configure:
-- **Embedding Base URL** — Your embedding API endpoint (OpenAI-compatible)
-- **Embedding API Key** — Your API key
-- **Embedding Model** — e.g., `text-embedding-3-small`
+进入 **设置 > 语义记忆设置**，配置：
+- **嵌入 API Base URL** — 嵌入 API 端点（OpenAI 兼容格式）
+- **嵌入 API Key** — 你的 API 密钥
+- **嵌入模型** — 如 `text-embedding-3-small`
 
-### 2. Enable Semantic Memory
+### 2. 开启语义记忆
 
-- In **Semantic Memory Settings**, toggle "Enable Semantic Memory"
-- In each **Assistant's detail page**, enable "Semantic Memory" for that assistant
+- 在 **语义记忆设置** 中打开"启用语义记忆"开关
+- 在每个 **助手详情页** 中为该助手开启"语义记忆"
 
-### 3. Configure Summarization
+### 3. 配置总结
 
-- **Summarize Interval** — How many user messages before auto-summarize triggers (default: 50)
-- **Auto Summarize Message Count** — How many recent messages to include in each summary (4-100)
-- **Summarize Model** — Choose which AI model performs summarization (can be different from chat model)
-- **Summarize Prompt** — Optionally customize the extraction prompt (use `{{conversation}}` as placeholder)
+- **总结间隔** — 每多少条用户消息触发一次自动总结（默认 50）
+- **自动总结消息数** — 每次总结从最新消息往前取多少条（4-100）
+- **总结模型** — 选择用哪个 AI 模型执行总结（可与聊天模型不同）
+- **总结提示词** — 可自定义提取提示词（使用 `{{conversation}}` 作为对话内容占位符）
 
-### 4. Browse & Manage Memories
+### 4. 浏览和管理记忆
 
-Go to **Settings > Semantic Memory Settings > Memory Browser** to:
-- View all memories for each assistant
-- See star ratings and core memory flags
-- Edit memory content, summary, and importance
-- Add new memories manually
-- Delete unwanted memories
+进入 **设置 > 语义记忆设置 > 记忆浏览器**：
+- 查看每个助手的所有记忆
+- 查看星级评分和核心记忆标记
+- 编辑记忆内容、摘要和重要性
+- 手动新增记忆
+- 删除不需要的记忆
 
-## Important Notes
+## 注意事项
 
-- **Cache Breaking** — Because recalled memories are dynamically injected into the AI's input context, each message's input differs from the cached version. This means RikkaHub's response caching will not work when semantic memory is enabled for an assistant. You may notice slightly longer response times.
-- **API Costs** — Each user message triggers an embedding API call (for recall). Each summarization triggers an additional AI call. Use a cheap embedding model (e.g., `text-embedding-3-small`) and a cheap summarization model to minimize costs.
-- **Context Window** — Recalled memories are injected into the AI's context prompt. You may want to reduce the assistant's "max context messages" setting to avoid exceeding the context window, since recalled memories take up additional token space.
-- **Independent System** — Semantic memory works independently from RikkaHub's built-in memory. You can disable the built-in memory and still use semantic memory.
-- **Per-Assistant Scope** — Memories are scoped per assistant, not per conversation. All conversations with the same assistant share the same memory space.
-- **Backup** — Use the export feature regularly to backup your memory data.
+- **缓存失效** — 由于召回的记忆会被动态注入到 AI 的输入上下文中，每次消息的输入都与缓存版本不同，因此启用语义记忆后 RikkaHub 的响应缓存将不生效，响应可能会稍慢。
+- **API 费用** — 每条用户消息都会触发一次嵌入 API 调用（用于召回），每次总结还会触发一次 AI 调用。建议使用便宜的嵌入模型（如 `text-embedding-3-small`）和便宜的总结模型以降低成本。
+- **上下文窗口** — 召回的记忆会注入到 AI 的上下文中，占用额外 token。建议适当调低助手的"最大上下文消息数"设置，避免超出上下文窗口。
+- **独立运行** — 语义记忆独立于 RikkaHub 自带的记忆功能运行，关掉自带记忆也能正常使用。
+- **按助手隔离** — 记忆按助手隔离，不是按对话隔离。同一助手的所有对话共享同一记忆空间。
+- **定期备份** — 建议使用导出功能定期备份记忆数据。
 
-## Build
+## 构建
 
 ```bash
-# Prerequisites
-# - Android Studio (Giraffe or newer)
+# 环境要求
+# - Android Studio (Giraffe 或更新版本)
 # - Android SDK (API 26+)
 # - JDK 17+
 
-# Clone and build
+# 克隆并构建
 git clone https://github.com/Spence-C-J/rikkahub-semantic-memory.git
 cd rikkahub-semantic-memory
-./gradlew :app:assembleDebug
+./gradlew :app:assembleRelease
 ```
 
-## Credits
+## 致谢
 
-Based on [RikkaHub](https://github.com/rikkahub/rikkahub) and its author.
+基于 [RikkaHub](https://github.com/rikkahub/rikkahub) 及其原作者开发。
 
-## License
+## 许可证
 
-This project is a derivative work of RikkaHub. Please refer to the original project for licensing terms.
+本项目是 RikkaHub 的衍生作品，许可证请参考原项目。
